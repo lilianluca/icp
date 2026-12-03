@@ -3,6 +3,7 @@
 #include <GL/glew.h>
 #include <glm/glm.hpp>
 #include <string>
+#include <unordered_map>
 
 // Shader program jako objekt (RAII):
 // konstruktor ho přeloží, destruktor uvolní
@@ -22,5 +23,9 @@ public:
   void set_vec3(const std::string &name, const glm::vec3 &value) const;
 
 private:
+  // Umístění uniformu se hledá jen poprvé, pak se bere z mezipaměti.
+  GLint uniform_location(const std::string &name) const;
+
   GLuint id = 0;
+  mutable std::unordered_map<std::string, GLint> uniform_locations;
 };

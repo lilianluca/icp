@@ -12,14 +12,9 @@ void FpsMeter::update() {
   if (elapsed >= interval) {
     fps = static_cast<double>(frame_count) / elapsed.count();
     frame_count = 0;
-    updated = true;
     last_time = now;
-  } else {
-    updated = false;
   }
 }
-
-bool FpsMeter::is_updated() const { return updated; }
 
 double FpsMeter::get() const { return fps; }
 

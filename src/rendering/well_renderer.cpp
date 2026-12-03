@@ -22,7 +22,7 @@ std::vector<float> well_vertices() {
     vertices.insert(vertices.end(), {a.x, a.y, a.z, b.x, b.y, b.z});
   };
 
-  // Stejna mrizka sten a dna jako v prototypu, v jednotkovych bunkach.
+  // Stejná mřížka stěn a dna jako v prototypu, v jednotkových buňkách.
   for (int z = 0; z <= Playfield::depth; ++z) {
     const float level = -static_cast<float>(z);
     line({x0, y0, level}, {x1, y0, level});
@@ -77,7 +77,7 @@ void WellRenderer::draw_cube(CellPosition cell, glm::vec3 color,
 }
 
 void WellRenderer::draw(const Game &game, float aspect, glm::vec2 eye_offset) {
-  // Pevny obdelnik okna a posun oka, stejne jako window_projection v prototypu.
+  // Pevný obdélník okna a posun oka, stejně jako window_projection v prototypu.
   const float half_width = Playfield::width / 2.0f;
   const float half_height = half_width / aspect;
   // Výška i hloubka buněk se přizpůsobí oknu.
