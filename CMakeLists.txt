@@ -27,8 +27,17 @@ file(GLOB_RECURSE PROJECT_SOURCES CONFIGURE_DEPENDS
 
 add_executable(${PROJECT_NAME} ${PROJECT_SOURCES})
 
-# compile definitions and target properties can be set only AFTER add_executable(...)
-add_compile_definitions(GLM_ENABLE_EXPERIMENTAL)
+# target_* příkazy a vlastnosti cíle lze nastavit až PO add_executable(...)
+target_compile_definitions(${PROJECT_NAME} PRIVATE GLM_ENABLE_EXPERIMENTAL)
+
+# Varování překladače.
+# /utf-8: zdrojové soubory jsou v UTF-8.
+if(MSVC)
+    target_compile_options(${PROJECT_NAME} PRIVATE /W4 /utf-8)
+else()
+    target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 set_target_properties(${PROJECT_NAME} PROPERTIES
     DEBUGGER_WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 )
@@ -46,6 +55,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
+target_include_directories(${PROJECT_NAME} SYSTEM PRIVATE
     ${OpenCV_INCLUDE_DIRS}
 )
 

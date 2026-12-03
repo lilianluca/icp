@@ -74,20 +74,26 @@ ShaderProgram::~ShaderProgram() { glDeleteProgram(id); }
 
 void ShaderProgram::use() const { glUseProgram(id); }
 
+GLint ShaderProgram::uniform_location(const std::string &name) const {
+  if (const auto cached = uniform_locations.find(name);
+      cached != uniform_locations.end()) {
+    return cached->second;
+  }
+  const GLint location = glGetUniformLocation(id, name.c_str());
+  if (location == -1) {
+    throw std::runtime_error("Uniform location nenalezena " + name);
+  }
+  uniform_locations.emplace(name, location);
+  return location;
+}
+
 void ShaderProgram::set_mat4(const std::string &name,
                              const glm::mat4 &value) const {
-  GLint location = glGetUniformLocation(id, name.c_str());
-  if (location == -1) {
-    throw std::runtime_error("Uniform location nenalezena " + name);
-  }
-
-  glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value));
+  glUniformMatrix4fv(uniform_location(name), 1, GL_FALSE,
+                     glm::value_ptr(value));
 }
+
 void ShaderProgram::set_vec3(const std::string &name,
                              const glm::vec3 &value) const {
-  GLint location = glGetUniformLocation(id, name.c_str());
-  if (location == -1) {
-    throw std::runtime_error("Uniform location nenalezena " + name);
-  }
-  glUniform3fv(location, 1, glm::value_ptr(value));
+  glUniform3fv(uniform_location(name), 1, glm::value_ptr(value));
 }

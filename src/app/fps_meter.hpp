@@ -9,7 +9,6 @@ public:
       std::chrono::duration<double> update_interval = std::chrono::seconds(1));
 
   void update();                // volat jednou za snímek (na konci smyčky)
-  bool is_updated() const;      // byla právě spočítaná nová hodnota?
   double get() const;           // poslední spočítané FPS
   double frame_time_ms() const; // průměrná doba jednoho snímku v milisekundách
 
@@ -20,5 +19,4 @@ private:
   Clock::time_point last_time = Clock::now();
   int frame_count = 0;
   double fps = 0.0;
-  bool updated = false;
 };

@@ -129,7 +129,11 @@ int App::run() {
 
     // Čas od předchozího snímku pro pád nezávislý na rychlosti vykreslování.
     const double now = glfwGetTime();
-    const double elapsed_seconds = now - last_frame_time;
+    // Strop pro dlouhé zastavení smyčky,
+    // jinak by dílek po uvolnění okna naráz propadl o několik vrstev.
+    constexpr double max_elapsed_seconds = 0.25;
+    const double elapsed_seconds =
+        std::min(now - last_frame_time, max_elapsed_seconds);
     last_frame_time = now;
 
     gui.begin_frame();
